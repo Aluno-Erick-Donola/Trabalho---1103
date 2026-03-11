@@ -1,0 +1,24 @@
+name: Pipeline de Linter e Build
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  linter:
+    name: Linter
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar HTMLHint
+        run: npm install -g htmlhint
+      - name: Rodar Linter no HTML
+        run: htmlhint index.html
+
+  build:
+    name: Build
+    needs: linter
+    runs-on: ubuntu-latest
+    steps:
+      - name: Simulando o Build
+        run: echo "Build realizado com sucesso!"
